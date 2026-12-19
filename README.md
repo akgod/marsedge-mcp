@@ -9,7 +9,7 @@
 
 **Give your AI Agent institutional-grade 1-second cross-exchange perpetual arbitrage eyes—without ever handing an LLM your private keys.**
 
-`@marsedge/mcp-server` connects **Claude Code, Claude Desktop, Cursor, Windsurf, OpenClaw, and custom AI Agents** to [MarsEdge](https://marsedge.vip/en/):
+`@marsedge/mcp-server` connects **Cursor, Windsurf, OpenAI Codex, Google Gemini CLI, Antigravity, Claude Code / Desktop, Cline, Cherry Studio, OpenClaw, and custom AI Agents** to [MarsEdge](https://marsedge.vip/en/) ([中文官网](https://marsedge.vip/)):
 - **15 CEX & Perp DEX Venues at 1-Second Resolution:** `820+` live perpetual markets spanning **Crypto** and **Tokenized US Stocks & ETFs** (`NVDA`, `TSLA`, `QQQ`, `TLT`, etc.).
 - **True Mean-Reversion Baselines (`1h`–`30d`):** Measure live top-of-book opening spreads against directional 1-second historical means—complete with valid sample coverage ratios, first-level orderbook liquidity, and 4-leg round-trip fee net PnL simulation.
 - **Zero-Trust Self-Hosted Execution:** Pair with **MarsEdge Bot** on your own Ubuntu VPS. Exchange API keys and on-chain Agent Wallets stay encrypted locally behind **WebAuthn Passkey** and immutable hard risk caps.
@@ -20,30 +20,38 @@
 
 Market discovery works **out of the box with zero registration** on the free tier.
 
-### Claude Code
-```bash
-claude mcp add marsedge -- npx -y @marsedge/mcp-server
-```
-
-### Claude Desktop / Cursor / Windsurf (`mcp_config.json`)
+### Universal MCP JSON (`Cursor` / `Windsurf` / `Antigravity` / `Claude Desktop` / `Cline` / `Cherry Studio`)
 ```json
 {
   "mcpServers": {
     "marsedge": {
       "command": "npx",
-      "args": ["-y", "@marsedge/mcp-server"]
+      "args": ["-y", "github:akgod/marsedge-mcp"]
     }
   }
 }
 ```
+*(Also available via `@marsedge/mcp-server` or direct tarball `https://marsedge.vip/mcp/marsedge-mcp-server.tgz`.)*
 
-### Install the Companion Quant Skill (`SKILL.md`)
-MCP gives your agent the data tools; [`SKILL.md`](./SKILL.md) gives it **HFT arbitrage discipline** (5-gate coverage/depth/reversion/fee filtering, HIP-3 US stock pool handling, and two-phase Bot strategy previews):
+### Terminal AI Coding Agents (`OpenAI Codex` / `Google Gemini CLI` / `Claude Code`)
+```bash
+# OpenAI Codex CLI
+codex mcp add marsedge -- npx -y github:akgod/marsedge-mcp
+
+# Google Gemini CLI
+gemini mcp add marsedge npx -y github:akgod/marsedge-mcp
+
+# Anthropic Claude Code
+claude mcp add marsedge -- npx -y github:akgod/marsedge-mcp
+```
+
+### Install the Universal Companion Quant Skill (`SKILL.md`)
+MCP gives your agent the data tools; [`SKILL.md`](https://marsedge.vip/SKILL.md) gives any AI **HFT arbitrage discipline** (5-gate coverage/depth/reversion/fee filtering, HIP-3 US stock pool handling, and two-phase Bot strategy previews). Compatible with `.agents/skills/`, `.cursor/rules/`, Antigravity / Gemini Skills, Codex, Claude Skills, OpenClaw, and web-chat attachments (ChatGPT / Gemini / DeepSeek / Grok):
 
 ```bash
-mkdir -p ~/.claude/skills/marsedge-perp-arbitrage
+mkdir -p ~/.agents/skills/marsedge-perp-arbitrage
 curl -fsSL https://marsedge.vip/SKILL.md \
-  -o ~/.claude/skills/marsedge-perp-arbitrage/SKILL.md
+  -o ~/.agents/skills/marsedge-perp-arbitrage/SKILL.md
 ```
 
 ---
@@ -54,7 +62,7 @@ Most "crypto trading MCPs" ask you to paste raw exchange API secrets or wallet p
 
 ```mermaid
 flowchart LR
-    AI["Claude / Cursor / OpenClaw"] <-->|"MCP Protocol"| Server["@marsedge/mcp-server"]
+    AI["Cursor / Codex / Gemini / Claude / OpenClaw"] <-->|"MCP Protocol"| Server["@marsedge/mcp-server"]
     Server -->|"Plane A: Read-Only Discovery (Zero Key)"| Cloud["MarsEdge Cloud (15 Venues · 1s Feeds · 30d Mean)"]
     Server -->|"Plane B: Scoped Token (Preview -> Confirm)"| Bot["Your Self-Hosted MarsEdge Bot (Ubuntu VPS)"]
     Bot -->|"Encrypted Keys + Hard Risk Ceilings"| Venues["13 Execution Venues (CEX + Perp DEX)"]
@@ -150,7 +158,11 @@ You can inspect `@marsedge/mcp-server` on the [Glama MCP Server Directory](https
 
 ## Links & Community
 
-- **Live Spread Dashboard & Bot Docs:** [https://marsedge.vip/en/](https://marsedge.vip/en/)
+- **MarsEdge Homepage:** [English](https://marsedge.vip/en/) · [中文官网](https://marsedge.vip/)
+- **Live 1s Perpetual Spread Board:** [Spread Discovery Board (EN)](https://marsedge.vip/en/spread/) · [实时价差看板](https://marsedge.vip/spread/)
+- **Interactive Arbitrage Tutorial:** [ETH Spread Simulator (EN)](https://marsedge.vip/en/learn/) · [新手互动教程](https://marsedge.vip/learn/)
+- **Self-Hosted Bot & Multi-AI Docs:** [Bot & MCP Guide (EN)](https://marsedge.vip/en/automation/) · [自托管与 AI 接入指南](https://marsedge.vip/automation/)
+- **Methodology & Market Pairs:** [Spread Methodology](https://marsedge.vip/en/spread/methodology/) · [Contract Selection Guide](https://marsedge.vip/en/spread/markets/)
 - **X (Twitter):** [@0x_marsedge](https://x.com/0x_marsedge)
 - **Discord Community:** [Join MarsEdge Discord](https://discord.gg/9mAmqzXTKM)
 - **License:** [MIT](./LICENSE)
