@@ -19,6 +19,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "start": "node dist/index.js",
     "self-test": "node dist/index.js --self-test",
     "prepublishOnly": "npm run build"

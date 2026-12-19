@@ -1,6 +1,7 @@
 # MarsEdge MCP Server & Arbitrage Skill
 
 [![npm version](https://img.shields.io/badge/npm-@marsedge%2Fmcp--server-D97736)](https://www.npmjs.com/package/@marsedge/mcp-server)
+[![Glama MCP Server](https://glama.ai/mcp/servers/akgod/marsedge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akgod/marsedge-mcp)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2025--06--18-blue)](https://modelcontextprotocol.io)
 [![Exchanges](https://img.shields.io/badge/Venues-15%20CEX%20%26%20Perp%20DEX-success)](https://marsedge.vip/en/)
 [![Security](https://img.shields.io/badge/Execution-Non--Custodial%20%2F%20Passkey-brightgreen)](https://marsedge.vip/en/automation/)
@@ -134,6 +135,16 @@ flowchart LR
   }
 }
 ```
+
+---
+
+## Online Inspection & Quality Score (Glama)
+
+[![akgod/marsedge-mcp MCP server](https://glama.ai/mcp/servers/akgod/marsedge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akgod/marsedge-mcp)
+
+You can inspect `@marsedge/mcp-server` on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/akgod/marsedge-mcp) before installing it locally:
+- Browse all 7 registered tools, input schemas, and check the repository's automated quality & security score.
+- Test live Plane A market discovery online using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
