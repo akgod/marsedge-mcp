@@ -1,0 +1,51 @@
+{
+  "name": "@marsedge/mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-trust MCP server and quant skill for 1-second perpetual futures spread arbitrage across 15 CEX & Perp DEX venues (Crypto + tokenized US Stocks/ETFs) and self-hosted MarsEdge Bot control.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "marsedge-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "self-test": "node dist/index.js --self-test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "crypto",
+    "arbitrage",
+    "perpetual-futures",
+    "hyperliquid",
+    "lighter",
+    "aster",
+    "quant",
+    "trading-agent",
+    "marsedge"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marsedge/marsedge-mcp.git"
+  },
+  "homepage": "https://marsedge.vip/en/",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}
