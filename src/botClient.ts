@@ -49,7 +49,7 @@ export class MarsEdgeBotClient {
     return {
       configured: false,
       message:
-        "Self-hosted MarsEdge Bot is not connected in this MCP session. Plane A market discovery works without it; to enable non-custodial automated execution or log diagnostics, deploy MarsEdge Bot on your VPS and set MARSEDGE_BOT_URL + MARSEDGE_BOT_TOKEN.",
+        "Self-hosted MarsEdge Bot is not connected in this MCP session. Plane A market discovery works without it; to enable non-custodial automated execution or log diagnostics, deploy MarsEdge Bot v1.2.4+ on your VPS, generate a scoped Agent Token in Overview -> AI Agent / MCP Access, and set MARSEDGE_BOT_URL + MARSEDGE_BOT_TOKEN.",
       setup_guide_url: "https://marsedge.vip/en/automation/",
       required_env: ["MARSEDGE_BOT_URL", "MARSEDGE_BOT_TOKEN"],
     };
@@ -58,7 +58,7 @@ export class MarsEdgeBotClient {
   private assertWriteAllowed(): void {
     if (this.botToken?.startsWith("mebot_ro_")) {
       throw new Error(
-        "Current MARSEDGE_BOT_TOKEN is read-only (mebot_ro_*). Generate a strategy-enabled token in your Bot Console to modify strategies."
+        "Current MARSEDGE_BOT_TOKEN is read-only (mebot_ro_*). Generate a Guardrailed Strategy token (mebot_rw_*) in your Bot Console to modify strategies or pause openings."
       );
     }
   }
@@ -77,8 +77,6 @@ export class MarsEdgeBotClient {
     };
     if (this.botToken) {
       headers["Authorization"] = `Bearer ${this.botToken}`;
-      headers["Cookie"] =
-        `marsedge_passkey=${this.botToken}; marsedge_session=${this.botToken}`;
     }
     if (body !== undefined) {
       headers["Content-Type"] = "application/json";
@@ -92,8 +90,9 @@ export class MarsEdgeBotClient {
     });
 
     if (res.status === 401 || res.status === 403) {
+      const errText = await res.text().catch(() => "");
       throw new Error(
-        `MarsEdge Bot rejected authentication (HTTP ${res.status}). Verify MARSEDGE_BOT_TOKEN and SSH tunnel / Bot URL.`
+        `MarsEdge Bot rejected request (HTTP ${res.status}): ${errText.slice(0, 240)}`
       );
     }
     if (!res.ok) {
@@ -107,29 +106,10 @@ export class MarsEdgeBotClient {
 
   async getOverview(pnlLookback: "24h" | "7d" | "30d" = "24h") {
     if (!this.isConfigured()) return this.unconfiguredGuide();
-
-    const [health, state, account, pnl] = await Promise.all([
-      this.request<Record<string, unknown>>("GET", "/health").catch(() => ({
-        ok: false,
-      })),
-      this.request<Record<string, unknown>>("GET", "/state"),
-      this.request<Record<string, unknown>>("GET", "/account-binding").catch(
-        () => ({})
-      ),
-      this.request<Record<string, unknown>>(
-        "GET",
-        `/realized-pnl?period=${pnlLookback}`
-      ).catch(() => ({})),
-    ]);
-
-    return {
-      configured: true,
-      healthy: Boolean(health.ok ?? true),
-      pnl_lookback: pnlLookback,
-      account_binding: account,
-      bot_state: state,
-      realized_pnl: pnl,
-    };
+    return this.request<Record<string, unknown>>(
+      "GET",
+      `/api/agent/overview?period=${pnlLookback}`
+    );
   }
 
   async diagnoseLogs(params: {
@@ -139,51 +119,21 @@ export class MarsEdgeBotClient {
   }) {
     if (!this.isConfigured()) return this.unconfiguredGuide();
 
-    const qs = new URLSearchParams();
-    if (params.symbol) qs.set("asset", params.symbol.trim().toUpperCase());
-    const suffix = qs.toString() ? `?${qs.toString()}` : "";
-    const page = await this.request<Record<string, unknown>>(
-      "GET",
-      `/api/run-logs${suffix}`
-    );
-
-    const rawItems = Array.isArray(page.items)
-      ? page.items
-      : Array.isArray(page.logs)
-        ? page.logs
-        : [];
-    const cutoffMs =
-      Date.now() - (params.lookback_hours ?? 24) * 3600 * 1000;
-
-    const reasonCounts = new Map<string, number>();
-    const samples: unknown[] = [];
-    const maxSamples = params.include_samples ?? 5;
-
-    for (const entry of rawItems as Array<Record<string, unknown>>) {
-      const ts = Number(entry.time ?? entry.ts ?? entry.createdAt ?? Date.now());
-      if (Number.isFinite(ts) && ts < cutoffMs) continue;
-      const reason = String(
-        entry.reason ?? entry.code ?? entry.status ?? "INFO"
-      );
-      reasonCounts.set(reason, (reasonCounts.get(reason) ?? 0) + 1);
-      if (samples.length < maxSamples) {
-        samples.push(entry);
-      }
+    const qs = new URLSearchParams({
+      hours: String(params.lookback_hours ?? 24),
+      limit: String(params.include_samples ?? 5),
+    });
+    if (params.symbol) {
+      qs.set("asset", params.symbol.trim().toUpperCase());
     }
-
-    return {
-      configured: true,
-      lookback_hours: params.lookback_hours ?? 24,
-      block_reason_counts: [...reasonCounts.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([reason_code, count]) => ({ reason_code, count })),
-      recent_samples: samples,
-    };
+    return this.request<Record<string, unknown>>(
+      "GET",
+      `/api/agent/diagnose-logs?${qs.toString()}`
+    );
   }
 
   async configureStrategy(input: StrategyConfigInput) {
     if (!this.isConfigured()) return this.unconfiguredGuide();
-    this.assertWriteAllowed();
 
     const payloadHash = createHash("sha256")
       .update(
@@ -196,15 +146,19 @@ export class MarsEdgeBotClient {
       .digest("hex");
 
     if (input.mode === "preview") {
-      const previewEndpoint =
-        input.strategy_type === "batch"
-          ? "/batch-strategy/preview"
-          : "/review";
       const botValidation = await this.request<Record<string, unknown>>(
         "POST",
-        previewEndpoint,
-        input.config
+        "/api/agent/strategy",
+        {
+          mode: "preview",
+          strategy_type: input.strategy_type,
+          config: input.config,
+        }
       );
+
+      if (botValidation.status === "REJECTED_BY_HARD_LIMITS") {
+        return botValidation;
+      }
 
       const token = `prev_${randomBytes(12).toString("hex")}`;
       this.previews.set(token, {
@@ -212,23 +166,16 @@ export class MarsEdgeBotClient {
         expiresAt: Date.now() + 5 * 60 * 1000,
       });
 
-      const maxGroups = input.config.batch_filter?.max_concurrent_groups ?? 1;
-      const lev = Math.max(1, input.config.leverage ?? 2);
-      const maxMarginRequired =
-        (input.config.per_leg_budget_usdt * 2 * maxGroups) / lev;
-
       return {
-        status: "PREVIEW_READY",
+        ...botValidation,
         preview_token: token,
         expires_in_secs: 300,
-        within_hard_limits: true,
-        max_margin_required_usdt: Math.round(maxMarginRequired * 100) / 100,
-        bot_preview_response: botValidation,
         next_step:
           "Present this preview and risk summary to the user. Only invoke mode='apply' with preview_token after explicit user confirmation.",
       };
     }
 
+    this.assertWriteAllowed();
     if (!input.preview_token) {
       throw new Error(
         "PREVIEW_REQUIRED: Call marsedge_bot_configure_strategy with mode='preview' first and obtain user confirmation."
@@ -249,19 +196,15 @@ export class MarsEdgeBotClient {
     }
     this.previews.delete(input.preview_token);
 
-    const applyEndpoint =
-      input.strategy_type === "batch" ? "/batch-strategy" : "/strategy";
-    const applied = await this.request<Record<string, unknown>>(
+    return this.request<Record<string, unknown>>(
       "POST",
-      applyEndpoint,
-      input.config
+      "/api/agent/strategy",
+      {
+        mode: "apply",
+        strategy_type: input.strategy_type,
+        config: input.config,
+      }
     );
-
-    return {
-      status: "APPLIED",
-      within_hard_limits: true,
-      bot_response: applied,
-    };
   }
 
   async setRunState(params: {
@@ -272,27 +215,10 @@ export class MarsEdgeBotClient {
     if (!this.isConfigured()) return this.unconfiguredGuide();
     this.assertWriteAllowed();
 
-    const paused = params.action !== "resume";
-    const response = await this.request<Record<string, unknown>>(
+    return this.request<Record<string, unknown>>(
       "POST",
-      "/pause",
-      {
-        paused,
-        closeOnly: params.action === "close_only",
-        strategyId: params.strategy_id,
-        reason: params.reason,
-      }
+      "/api/agent/run-state",
+      params
     );
-
-    return {
-      action: params.action,
-      current_state:
-        params.action === "resume"
-          ? "RUNNING"
-          : params.action === "close_only"
-            ? "CLOSE_ONLY"
-            : "PAUSED_OPENING",
-      bot_response: response,
-    };
   }
 }
