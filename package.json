@@ -1,7 +1,7 @@
 {
   "name": "@marsedge/mcp-server",
   "version": "1.0.0",
-  "mcpName": "io.github.marsedge/marsedge-mcp",
+  "mcpName": "io.github.akgod/marsedge-mcp",
   "description": "Zero-trust MCP server and quant skill for 1-second perpetual futures spread arbitrage across 15 CEX & Perp DEX venues (Crypto + tokenized US Stocks/ETFs like NVDA, TSLA) and self-hosted MarsEdge Bot control.",
   "license": "MIT",
   "type": "module",
@@ -55,7 +55,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/marsedge/marsedge-mcp.git"
+    "url": "https://github.com/akgod/marsedge-mcp.git"
   },
   "homepage": "https://marsedge.vip/en/",
   "dependencies": {
