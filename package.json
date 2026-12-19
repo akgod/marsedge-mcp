@@ -1,7 +1,8 @@
 {
   "name": "@marsedge/mcp-server",
   "version": "1.0.0",
-  "description": "Zero-trust MCP server and quant skill for 1-second perpetual futures spread arbitrage across 15 CEX & Perp DEX venues (Crypto + tokenized US Stocks/ETFs) and self-hosted MarsEdge Bot control.",
+  "mcpName": "io.github.marsedge/marsedge-mcp",
+  "description": "Zero-trust MCP server and quant skill for 1-second perpetual futures spread arbitrage across 15 CEX & Perp DEX venues (Crypto + tokenized US Stocks/ETFs like NVDA, TSLA) and self-hosted MarsEdge Bot control.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -11,7 +12,10 @@
     "dist",
     "SKILL.md",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "server.json",
+    "smithery.yaml",
+    "glama.json"
   ],
   "scripts": {
     "build": "tsc",
@@ -21,15 +25,29 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "agent-skill",
     "crypto",
-    "arbitrage",
+    "crypto-arbitrage",
+    "spread-arbitrage",
     "perpetual-futures",
+    "delta-neutral",
     "hyperliquid",
     "lighter",
     "aster",
+    "arcus",
+    "perp-dex",
+    "us-stocks-perp",
+    "tokenized-equities",
+    "nvda",
+    "tsla",
+    "trading-bot",
     "quant",
-    "trading-agent",
+    "defi",
+    "claude-code",
+    "cursor",
+    "openclaw",
     "marsedge"
   ],
   "engines": {

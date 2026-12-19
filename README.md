@@ -41,7 +41,7 @@ MCP gives your agent the data tools; [`SKILL.md`](./SKILL.md) gives it **HFT arb
 
 ```bash
 mkdir -p ~/.claude/skills/marsedge-perp-arbitrage
-curl -fsSL https://raw.githubusercontent.com/marsedge/marsedge-mcp/main/SKILL.md \
+curl -fsSL https://marsedge.vip/SKILL.md \
   -o ~/.claude/skills/marsedge-perp-arbitrage/SKILL.md
 ```
 
