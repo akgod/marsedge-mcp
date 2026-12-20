@@ -68,7 +68,27 @@ Configure **Claude Desktop / Cursor / Windsurf** (`mcp_config.json`) to run your
 }
 ```
 
-### Option 2: Run Directly from GitHub via `npx`
+### Option 2: Instant 2-Second `npx` via Official Prebuilt Tarball (No Clone Required)
+
+```bash
+# Claude Code / OpenAI Codex / Gemini CLI
+claude mcp add marsedge -- npx -y https://marsedge.vip/mcp/marsedge-mcp-server.tgz
+codex mcp add marsedge -- npx -y https://marsedge.vip/mcp/marsedge-mcp-server.tgz
+gemini mcp add marsedge npx -y https://marsedge.vip/mcp/marsedge-mcp-server.tgz
+```
+
+```json
+{
+  "mcpServers": {
+    "marsedge": {
+      "command": "npx",
+      "args": ["-y", "https://marsedge.vip/mcp/marsedge-mcp-server.tgz"]
+    }
+  }
+}
+```
+
+### Option 2b: Run Directly from GitHub Source via `npx`
 
 Because [`package.json`](./package.json) defines `"prepare": "npm run build"`, `npx` compiles TypeScript from source automatically:
 
