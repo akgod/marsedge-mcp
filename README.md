@@ -16,6 +16,7 @@ Built on `@modelcontextprotocol/sdk` (`StdioServerTransport`) and `zod`, running
 Explore the real-time web interface, methodology references, and self-hosted execution documentation on **MarsEdge**:
 
 - **[Crypto Perpetual Spread Arbitrage Dashboard](https://marsedge.vip/en/spread/)** — Live 1-second order-book spread scanner & 1h–30d historical mean deviations ([BTC](https://marsedge.vip/en/spread/?asset=BTC) · [ETH](https://marsedge.vip/en/spread/?asset=ETH) · [SOL](https://marsedge.vip/en/spread/?asset=SOL) · [NVDA](https://marsedge.vip/en/spread/?asset=NVDA) · [TSLA](https://marsedge.vip/en/spread/?asset=TSLA) · [QQQ](https://marsedge.vip/en/spread/?asset=QQQ))
+- **[Hyperliquid, Lighter & Aster vs. CEX 4-Leg Fee & Spread Guide](https://marsedge.vip/en/spread/markets/#venues)** — Why pairing 0-fee / low-fee on-chain Perp DEX legs with CEX order books cuts 4-leg round-trip friction in half ([HYPE](https://marsedge.vip/en/spread/?asset=HYPE) · [0G](https://marsedge.vip/en/spread/?asset=0G))
 - **[Perpetual Arbitrage Strategy Matrix](https://marsedge.vip/en/spread/markets/#comparison)** — Compare Cross-Exchange Crypto Spreads, Same-Exchange USDT/USDC Perpetual Basis, and Tokenized US Stock/ETF Perpetual Arbitrage
 - **[1-Second Spread & Sample Coverage Methodology](https://marsedge.vip/en/spread/methodology/)** — Gross entry spread formulas, directional window means, and leg-skew filters
 - **[Self-Hosted Perp Arbitrage Bot & MCP Setup](https://marsedge.vip/en/automation/#mcp)** — Non-custodial Docker deployment on Ubuntu VPS + multi-agent MCP configs
