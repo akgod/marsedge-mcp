@@ -17,7 +17,7 @@ const CORS_HEADERS: Record<string, string> = {
 };
 
 const SERVER_INFO_DOC = {
-  name: "io.github.akgod/marsedge-mcp",
+  name: "vip.marsedge/marsedge",
   title: "MarsEdge Perpetual Spread Arbitrage Remote MCP Server",
   version: VERSION,
   protocol: "mcp-streamable-http",
