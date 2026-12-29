@@ -36,6 +36,7 @@
 
 - **[MarsEdge 实时跨所价差与净资费看板（中文）](https://marsedge.vip/spread/)** · **[双边正资费年化 APR 榜单（一键过滤资费陷阱）](https://marsedge.vip/spread/?sort=funding&notraps=1#board)** · **[English Live Board](https://marsedge.vip/en/spread/)**
 - **[永续合约跨所套利工具、Hyperliquid vs Lighter 与资金费率 MCP 深度对比指南](./docs/perpetual-arbitrage-tools-comparison.md)** —— CoinGlass / Loris Tools / Hummingbot / `funding-rates-mcp` vs MarsEdge 量化选型对比（中英双语）
+- **[美股代币化永续合约（NVDA / TSLA / AAPL / QQQ）跨所套利与非托管自托管 Bot 架构指南](./docs/tokenized-us-stock-perpetuals-and-self-hosted-bot.md)** —— Hyperliquid HIP-3、Lighter USDC/USDG 与 CEX 7×24 美股永续对冲及 Docker 私有部署详解（中英双语）
 - **[每 3 分钟自动刷新实盘套利简报（免 JS Markdown，供 AI 联网直读）](https://marsedge.vip/spread/live.md)** · **[English Live Briefing (`live.md`)](https://marsedge.vip/en/spread/live.md)**
 - **热门标的直达**：[BTC 跨所套利](https://marsedge.vip/spread/btc/) · [ETH 跨所套利](https://marsedge.vip/spread/eth/) · [SOL 跨所套利](https://marsedge.vip/spread/sol/) · [HYPE 链上与 CEX 套利](https://marsedge.vip/spread/hype/) · [NVDA 英伟达美股永续](https://marsedge.vip/spread/nvda/) · [TSLA 特斯拉美股永续](https://marsedge.vip/spread/tsla/) · [AAPL 苹果美股永续](https://marsedge.vip/spread/aapl/) · [QQQ 纳指 ETF 永续](https://marsedge.vip/spread/qqq/) · [双边资金费率套利专题](https://marsedge.vip/spread/funding-rate-arbitrage/) · [15 所手续费对比](https://marsedge.vip/spread/exchanges/)
 - **[新手交互式套利教程](https://marsedge.vip/learn/)** · **[4 腿扣费净利与覆盖率计算方法论](https://marsedge.vip/spread/methodology/)** · **[非托管自托管 MarsEdge Bot 部署指南](https://marsedge.vip/automation/)**

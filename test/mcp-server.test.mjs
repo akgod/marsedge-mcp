@@ -181,6 +181,16 @@ test("Remote Streamable HTTP MCP server v1.2.0 serves 4 public tools, resources,
     assert.equal(meta.version, "1.2.0");
     assert.equal(meta.tools.length, 4);
 
+    const discResp = await fetch(baseUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 99, method: "server/discover" }),
+    });
+    assert.equal(discResp.status, 200);
+    const discJson = await discResp.json();
+    assert.equal(discJson.id, 99);
+    assert.equal(discJson.result.name, "vip.marsedge/marsedge");
+
     const client = new Client({ name: "http-test-client", version: "1.2.0" });
     const transport = new StreamableHTTPClientTransport(new URL(baseUrl));
     await client.connect(transport);

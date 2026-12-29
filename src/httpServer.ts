@@ -282,6 +282,31 @@ export function createMarsEdgeHttpServer() {
 
     logMcpRpcEvent(req, parsedBody);
 
+    // Support non-standard directory discovery probe (`server/discover`) used by
+    // AIVE-MCP-Discover and modelmarket.dev census crawlers without requiring prior initialize.
+    if (
+      parsedBody &&
+      typeof parsedBody === "object" &&
+      !Array.isArray(parsedBody) &&
+      (parsedBody as Record<string, unknown>).method === "server/discover"
+    ) {
+      const rpcId =
+        "id" in (parsedBody as Record<string, unknown>)
+          ? (parsedBody as Record<string, unknown>).id
+          : null;
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+      });
+      res.end(
+        JSON.stringify({
+          jsonrpc: "2.0",
+          id: rpcId ?? null,
+          result: SERVER_INFO_DOC,
+        })
+      );
+      return;
+    }
+
     const mcpServer = createMarsEdgeMcpServer({ includeBotTools: false });
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
