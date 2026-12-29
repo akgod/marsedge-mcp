@@ -9,6 +9,8 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--06--18-blue)](https://modelcontextprotocol.io)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6)](./src)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-akgod-marsedge-mcp-e140cc70/badge.svg)](https://www.tensorblock.co/mcp/servers/github-akgod-marsedge-mcp-e140cc70)
+
 
 开源 **TypeScript Model Context Protocol (MCP) Server**（`v1.2.0`，已通过官方 MCP Registry 一方域名加密认证发布为 `vip.marsedge/marsedge`，同时获 Glama Server 与 Connector 双 **A 级**评分），原生支持本地 `StdioServerTransport` 与免安装无状态远程 `StreamableHTTPServerTransport`（`https://marsedge.vip/mcp`）。
 
