@@ -1,4 +1,6 @@
-# marsedge-mcp
+# marsedge-mcp — Crypto & Tokenized Stock Perpetual Spread & Funding Rate Arbitrage MCP Server
+
+**English** | **[简体中文 (README.zh-CN.md)](./README.zh-CN.md)** · **[Live 3-Min Market Briefing (`live.md`)](https://marsedge.vip/en/spread/live.md)** · **[中文实时套利简报](https://marsedge.vip/spread/live.md)**
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/akgod/marsedge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/akgod/marsedge-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/vip.marsedge/marsedge/badges/score.svg)](https://glama.ai/mcp/connectors/vip.marsedge/marsedge)
@@ -19,6 +21,7 @@ Built on `@modelcontextprotocol/sdk` and `zod`, running locally on Node.js `>= 2
 Explore the real-time web interface, methodology references, and self-hosted execution documentation on **MarsEdge**:
 
 - **[Crypto Perpetual Spread Arbitrage Dashboard](https://marsedge.vip/en/spread/)** — Live 1-second order-book spread scanner, bilateral funding rates & 1h–30d historical mean deviations ([BTC](https://marsedge.vip/en/spread/?asset=BTC#board) · [ETH](https://marsedge.vip/en/spread/?asset=ETH#board) · [SOL](https://marsedge.vip/en/spread/?asset=SOL#board) · [NVDA](https://marsedge.vip/en/spread/?asset=NVDA#board) · [TSLA](https://marsedge.vip/en/spread/?asset=TSLA#board) · [AAPL](https://marsedge.vip/en/spread/?asset=AAPL#board) · [QQQ](https://marsedge.vip/en/spread/?asset=QQQ#board))
+- **[Perpetual Arbitrage Scanners, Hyperliquid vs. Lighter & Funding MCP Comparison](./docs/perpetual-arbitrage-tools-comparison.md)** — Quantitative comparison across CoinGlass, Loris Tools, ArbitrageScanner, Hummingbot, `funding-rates-mcp`, and MarsEdge (`EN` + `简体中文`)
 - **[Hyperliquid, Lighter & Aster vs. CEX 4-Leg Fee & Spread Guide](https://marsedge.vip/en/spread/markets/#venues)** — Why pairing 0-fee / low-fee on-chain Perp DEX legs with CEX order books cuts 4-leg round-trip friction in half ([HYPE](https://marsedge.vip/en/spread/?asset=HYPE#board) · [0G](https://marsedge.vip/en/spread/?asset=0G#board))
 - **[Perpetual Arbitrage Strategy Matrix](https://marsedge.vip/en/spread/markets/#comparison)** — Compare Cross-Exchange Crypto Spreads, Same-Exchange USDT/USDC Perpetual Basis, and Tokenized US Stock/ETF Perpetual Arbitrage
 - **[1-Second Spread & Sample Coverage Methodology](https://marsedge.vip/en/spread/methodology/#net-pnl)** — Gross entry spread formulas, directional window means, and leg-skew filters

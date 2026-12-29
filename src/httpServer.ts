@@ -154,8 +154,12 @@ export function createMarsEdgeHttpServer() {
       return;
     }
 
-    if (path === "/health") {
+    if (path === "/health" || path === "/healthz") {
       res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      if (method === "HEAD") {
+        res.end();
+        return;
+      }
       res.end(
         JSON.stringify({
           ok: true,
@@ -168,6 +172,10 @@ export function createMarsEdgeHttpServer() {
 
     if (path !== "/mcp" && path !== "/api/mcp") {
       res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      if (method === "HEAD") {
+        res.end();
+        return;
+      }
       res.end(
         JSON.stringify({
           error: "not_found",
@@ -183,14 +191,25 @@ export function createMarsEdgeHttpServer() {
       return;
     }
 
+    if (method === "HEAD") {
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+      });
+      res.end();
+      return;
+    }
+
     if (method === "GET") {
       const accept = (req.headers.accept || "").toLowerCase();
       if (
         accept.includes("text/event-stream") &&
-        !accept.includes("text/html")
+        !accept.includes("text/html") &&
+        !accept.includes("application/json") &&
+        !accept.includes("*/*")
       ) {
         res.writeHead(405, {
-          Allow: "POST, DELETE, OPTIONS",
+          Allow: "GET, HEAD, POST, DELETE, OPTIONS",
           "Content-Type": "application/json; charset=utf-8",
         });
         res.end(
@@ -216,7 +235,7 @@ export function createMarsEdgeHttpServer() {
 
     if (method !== "POST") {
       res.writeHead(405, {
-        Allow: "GET, POST, DELETE, OPTIONS",
+        Allow: "GET, HEAD, POST, DELETE, OPTIONS",
         "Content-Type": "application/json; charset=utf-8",
       });
       res.end(JSON.stringify({ error: "method_not_allowed" }));

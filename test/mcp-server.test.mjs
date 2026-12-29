@@ -165,6 +165,13 @@ test("Remote Streamable HTTP MCP server v1.2.0 serves 4 public tools, resources,
   const baseUrl = `http://127.0.0.1:${addr.port}/mcp`;
 
   try {
+    const headMcp = await fetch(baseUrl, { method: "HEAD" });
+    assert.equal(headMcp.status, 200);
+    const headHealth = await fetch(`http://127.0.0.1:${addr.port}/healthz`, {
+      method: "HEAD",
+    });
+    assert.equal(headHealth.status, 200);
+
     const metaResp = await fetch(baseUrl, {
       headers: { Accept: "application/json" },
     });
