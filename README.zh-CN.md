@@ -35,6 +35,7 @@
 ## 在线实时工具与量化文档入口
 
 - **[MarsEdge 实时跨所价差与净资费看板（中文）](https://marsedge.vip/spread/)** · **[双边正资费年化 APR 榜单（一键过滤资费陷阱）](https://marsedge.vip/spread/?sort=funding&notraps=1#board)** · **[English Live Board](https://marsedge.vip/en/spread/)**
+- **[DeepSeek、豆包、通义千问、Claude、ChatGPT、Gemini、Grok 零代码接入永续合约套利 MCP 指南](./docs/claude-chatgpt-gemini-grok-deepseek-doubao-qwen-mcp-guide.md)** —— 涵盖 Cherry Studio、LobeChat、Qwen-Agent、阿里云百炼、扣子 Coze / 火山方舟、OpenAI Responses API 与 Gemini CLI 一键配置（中英双语）· **[在线 7 大模型 MCP 接入中心](https://marsedge.vip/spread/mcp/)**
 - **[8 小时标准化资金费率套利（8h Spread APR）与 Hyperliquid / Lighter 跨所实战指南](./docs/funding-rate-arbitrage-8h-apr-and-hyperliquid-lighter-guide.md)** —— `1h/4h/8h` 异构周期折算公式、`FUNDING_TRAP` 防御、期现 vs 跨所永续双腿对比及 0 费率 DEX 四腿回本测算（中英双语）· **[在线 8h 跨所资费矩阵看板](https://marsedge.vip/spread/funding-rate-arbitrage/)**
 - **[永续合约跨所套利工具、Hyperliquid vs Lighter 与资金费率 MCP 深度对比指南](./docs/perpetual-arbitrage-tools-comparison.md)** —— CoinGlass / Loris Tools / Hummingbot / `funding-rates-mcp` vs MarsEdge 量化选型对比（中英双语）· **[在线工具选型对比专页](https://marsedge.vip/spread/compare/)**
 - **[美股代币化永续合约（NVDA / TSLA / AAPL / QQQ）跨所套利与非托管自托管 Bot 架构指南](./docs/tokenized-us-stock-perpetuals-and-self-hosted-bot.md)** —— Hyperliquid HIP-3、Lighter USDC/USDG 与 CEX 7×24 美股永续对冲及 Docker 私有部署详解（中英双语）· **[在线 7×24 美股永续套利总览](https://marsedge.vip/spread/us-stock-perpetuals/)**
