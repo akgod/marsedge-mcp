@@ -63,6 +63,7 @@ export interface ScanFundingCarryParams {
   min_coverage_pct?: number;
   min_top_book_usdt?: number;
   executable_only?: boolean;
+  exclude_funding_traps?: boolean;
   sort_by?: "apr_desc" | "fast_breakeven_asc" | "top_book_desc";
   limit?: number;
 }
@@ -548,6 +549,8 @@ export class MarsEdgeCloudClient {
               funding_rate_pct: longFund?.rate_pct ?? null,
               funding_interval_h: longFund?.interval_h ?? null,
               next_funding_mins: longFund?.next_settlement_mins ?? null,
+              quote_ts_ms: longQ.time,
+              quote_age_ms: Math.max(0, nowMs - longQ.time),
             },
             short_leg: {
               exchange: shortVenue,
@@ -559,6 +562,8 @@ export class MarsEdgeCloudClient {
               funding_rate_pct: shortFund?.rate_pct ?? null,
               funding_interval_h: shortFund?.interval_h ?? null,
               next_funding_mins: shortFund?.next_settlement_mins ?? null,
+              quote_ts_ms: shortQ.time,
+              quote_age_ms: Math.max(0, nowMs - shortQ.time),
             },
             gross_open_spread_pct: round4(grossPct),
             hist_mean_pct: histMeanPct !== null ? round4(histMeanPct) : null,
@@ -628,6 +633,7 @@ export class MarsEdgeCloudClient {
     const minCov = params.min_coverage_pct ?? 85;
     const minBook = params.min_top_book_usdt ?? 500;
     const executableOnly = params.executable_only ?? true;
+    const excludeFundingTraps = params.exclude_funding_traps ?? true;
     const sortBy = params.sort_by ?? "apr_desc";
     const maxCap = this.apiKey ? 25 : 10;
     const limit = Math.min(Math.max(1, params.limit ?? 10), maxCap);
@@ -721,13 +727,13 @@ export class MarsEdgeCloudClient {
           );
           if (!shortFund) continue;
 
-          const fundingEval = evaluatePairFunding(longFund, shortFund, null);
-          const net8hPct = fundingEval.net_funding_8h_equiv_pct;
-          if (net8hPct === null || net8hPct < minNet8h) continue;
-          if (fundingEval.is_funding_trap) continue;
-
           const grossPct = ((shortQ.bid - longQ.ask) / longQ.ask) * 100;
           if (grossPct < minGrossSpread) continue;
+
+          const fundingEval = evaluatePairFunding(longFund, shortFund, grossPct);
+          const net8hPct = fundingEval.net_funding_8h_equiv_pct;
+          if (net8hPct === null || net8hPct < minNet8h) continue;
+          if (excludeFundingTraps && fundingEval.is_funding_trap) continue;
 
           const bKey = `${asset}|${longVenue}|${longQ.instrument}|${shortVenue}|${shortQ.instrument}`;
           const bStats = baseline24h.get(bKey);
@@ -751,6 +757,7 @@ export class MarsEdgeCloudClient {
           const shortQuoteCurr = shortQ.quoteCurrency ?? "USDT";
           const botExecutable = longExec && shortExec;
           const riskFlags: string[] = [];
+          if (fundingEval.is_funding_trap) riskFlags.push("FUNDING_TRAP");
           if (grossPct < 0) riskFlags.push("NEGATIVE_ENTRY_SPREAD");
           if (
             longFund.interval_h !== shortFund.interval_h
@@ -778,6 +785,8 @@ export class MarsEdgeCloudClient {
               funding_rate_pct: longFund.rate_pct,
               funding_interval_h: longFund.interval_h,
               next_funding_mins: longFund.next_settlement_mins,
+              quote_ts_ms: longQ.time,
+              quote_age_ms: Math.max(0, nowMs - longQ.time),
             },
             short_leg: {
               exchange: shortVenue,
@@ -789,8 +798,12 @@ export class MarsEdgeCloudClient {
               funding_rate_pct: shortFund.rate_pct,
               funding_interval_h: shortFund.interval_h,
               next_funding_mins: shortFund.next_settlement_mins,
+              quote_ts_ms: shortQ.time,
+              quote_age_ms: Math.max(0, nowMs - shortQ.time),
             },
             net_funding_8h_equiv_pct: net8hPct,
+            imminent_45m_net_funding_pct:
+              fundingEval.imminent_45m_net_funding_pct,
             annualized_carry_apr_pct: annualizedCarryAprPct(net8hPct),
             gross_open_spread_pct: round4(grossPct),
             hist_24h_mean_pct: hist24hMeanPct,
@@ -1269,6 +1282,12 @@ export class MarsEdgeCloudClient {
 
     return {
       pair_id: `${asset}:${longEx}|${longQ.instrument}->${shortEx}|${shortQ.instrument}`,
+      snapshot_ts_ms: nowMs,
+      long_quote_ts_ms: longQ.time,
+      short_quote_ts_ms: shortQ.time,
+      long_quote_age_ms: Math.max(0, nowMs - longQ.time),
+      short_quote_age_ms: Math.max(0, nowMs - shortQ.time),
+      leg_delta_ms: Math.abs(longQ.time - shortQ.time),
       verdict,
       verdict_reason: verdictReason,
       entry_spread_pct: round4(entrySpreadPct),

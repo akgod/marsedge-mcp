@@ -30,10 +30,10 @@ Use this skill whenever an AI agent or user wants to:
 - **Option B — Zero-Key OpenAPI 3.0.3 REST Gateway (ChatGPT Custom GPT Actions, Coze / 扣子 / 豆包, Alibaba Bailian / 通义千问, Dify, Python/curl Agents):**
   - OpenAPI `3.0.3` Spec URL: `https://marsedge.vip/openapi.json`
   - Live JSON Endpoints (Zero Auth, CORS `*`):
-    - `GET https://marsedge.vip/api/agent/v1/spreads?category=all&window=24h&exclude_funding_traps=true&limit=10`
-    - `GET https://marsedge.vip/api/agent/v1/funding-carry?category=all&max_breakeven_hold_hours=24&limit=10`
+    - `GET https://marsedge.vip/api/agent/v1/spreads?category=all&venue_mode=cross_exchange&mean_window=24h&exclude_funding_traps=true&limit=10`
+    - `GET https://marsedge.vip/api/agent/v1/funding-carry?category=all&max_breakeven_hold_hours=24&exclude_funding_traps=true&limit=10`
     - `GET https://marsedge.vip/api/agent/v1/pair-history?symbol=NVDA&long_exchange=lighter&short_exchange=hyperliquid&window=24h`
-    - `GET https://marsedge.vip/api/agent/v1/simulate-pnl?symbol=BTC&long_exchange=lighter&short_exchange=binance&notional_per_leg_usdt=5000&expected_holding_mins=480`
+    - `GET https://marsedge.vip/api/agent/v1/simulate-pnl?symbol=BTC&long_exchange=lighter&short_exchange=binance&per_leg_usdt=5000&expected_holding_mins=480`
     - `GET https://marsedge.vip/api/agent/v1/venues`
 - **Option C — Zero-JS 3-Minute Live Arbitrage Markdown Feed (Any Web-Browsing LLM):**
   - English: `https://marsedge.vip/en/spread/live.md` · Chinese: `https://marsedge.vip/spread/live.md`

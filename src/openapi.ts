@@ -187,6 +187,13 @@ export const OPENAPI_SPEC = {
             schema: { type: "number", default: 500 },
           },
           {
+            name: "exclude_funding_traps",
+            in: "query",
+            schema: { type: "boolean", default: true },
+            description:
+              "Exclude pairs with imminent (<= 45m) adverse funding settlements (FUNDING_TRAP).",
+          },
+          {
             name: "sort_by",
             in: "query",
             schema: {
@@ -445,6 +452,38 @@ export async function handleOpenApiRestRequest(
     return true;
   }
 
+  if (path === "/api/agent/v1") {
+    if (method !== "GET" && method !== "HEAD") {
+      sendJson(res, method, 405, { error: "method_not_allowed" }, 60);
+      return true;
+    }
+    onEvent("rest:index", []);
+    sendJson(
+      res,
+      method,
+      200,
+      {
+        service: "MarsEdge Zero-Key Perpetual Arbitrage OpenAPI 3.0.3 Gateway",
+        version: VERSION,
+        authentication: "none",
+        openapi_spec: "https://marsedge.vip/openapi.json",
+        mcp_endpoint: "https://marsedge.vip/mcp",
+        skill_onboarding: "https://marsedge.vip/skill.md",
+        live_markdown_en: "https://marsedge.vip/en/spread/live.md",
+        live_markdown_zh: "https://marsedge.vip/spread/live.md",
+        endpoints: {
+          spreads: "https://marsedge.vip/api/agent/v1/spreads",
+          funding_carry: "https://marsedge.vip/api/agent/v1/funding-carry",
+          pair_history: "https://marsedge.vip/api/agent/v1/pair-history",
+          simulate_pnl: "https://marsedge.vip/api/agent/v1/simulate-pnl",
+          venues: "https://marsedge.vip/api/agent/v1/venues",
+        },
+      },
+      300
+    );
+    return true;
+  }
+
   if (!path.startsWith("/api/agent/v1/")) {
     return false;
   }
@@ -492,7 +531,10 @@ export async function handleOpenApiRestRequest(
         exchanges: parseCsvList(sp.get("exchanges")),
         venue_mode,
         quote_filter,
-        mean_window: parseWindow(sp.get("mean_window"), "24h"),
+        mean_window: parseWindow(
+          sp.get("mean_window") ?? sp.get("window"),
+          "24h"
+        ),
         min_gross_spread_pct: parseNum(sp.get("min_gross_spread_pct"), 0.05)!,
         min_deviation_pct: parseNum(sp.get("min_deviation_pct"), 0.15)!,
         min_coverage_pct: Math.min(
@@ -560,6 +602,10 @@ export async function handleOpenApiRestRequest(
           parseNum(sp.get("min_top_book_usdt"), 500)!
         ),
         executable_only: parseBool(sp.get("executable_only"), true),
+        exclude_funding_traps: parseBool(
+          sp.get("exclude_funding_traps"),
+          true
+        ),
         sort_by,
         limit: Math.min(
           25,
@@ -635,7 +681,15 @@ export async function handleOpenApiRestRequest(
         long_contract: sp.get("long_contract")?.trim() || undefined,
         short_exchange,
         short_contract: sp.get("short_contract")?.trim() || undefined,
-        per_leg_usdt: Math.max(10, parseNum(sp.get("per_leg_usdt"), 1000)!),
+        per_leg_usdt: Math.max(
+          10,
+          parseNum(
+            sp.get("per_leg_usdt") ??
+              sp.get("notional_per_leg_usdt") ??
+              sp.get("notional_usdt"),
+            1000
+          )!
+        ),
         expected_holding_mins: Math.min(
           10080,
           Math.max(0, Math.trunc(parseNum(sp.get("expected_holding_mins"), 60)!))
