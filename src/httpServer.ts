@@ -72,6 +72,7 @@ const SERVER_INFO_DOC = {
     liquidation_and_adl_risk_defense: "https://marsedge.vip/en/spread/liquidation-adl-risk-management/",
     funding_portfolio_sizing_rebalancing: "https://marsedge.vip/en/spread/funding-arbitrage-portfolio-sizing/",
     stablecoin_susde_vs_diy_yield: "https://marsedge.vip/en/spread/delta-neutral-stablecoin-yield/",
+    yield_bearing_margin_bfusd_usde: "https://marsedge.vip/en/spread/yield-bearing-margin-bfusd-usde-arbitrage/",
     spot_perp_vs_perp_perp_roe: "https://marsedge.vip/en/spread/spot-perp-vs-perp-perp-arbitrage/",
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
