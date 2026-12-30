@@ -65,6 +65,7 @@ const SERVER_INFO_DOC = {
     maker_taker_and_legging_defense: "https://marsedge.vip/en/spread/maker-taker-execution/",
     liquidation_and_adl_risk_defense: "https://marsedge.vip/en/spread/liquidation-adl-risk-management/",
     stablecoin_susde_vs_diy_yield: "https://marsedge.vip/en/spread/delta-neutral-stablecoin-yield/",
+    spot_perp_vs_perp_perp_roe: "https://marsedge.vip/en/spread/spot-perp-vs-perp-perp-arbitrage/",
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
