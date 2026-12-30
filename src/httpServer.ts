@@ -73,6 +73,7 @@ const SERVER_INFO_DOC = {
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
     cursor_cherry_studio_lobechat_mcp: "https://marsedge.vip/en/spread/cursor-cherry-studio-lobechat-mcp/",
     openapi_coze_bailian_gpt_hub: "https://marsedge.vip/en/spread/openapi/",
+    coze_dify_bailian_gpt_actions_tutorial: "https://marsedge.vip/en/spread/coze-dify-bailian-gpt-actions-arbitrage/",
     python_typescript_rest_api_guide: "https://marsedge.vip/en/spread/python-typescript-perpetual-arbitrage-api/",
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
@@ -252,6 +253,79 @@ export function createMarsEdgeHttpServer() {
           {
             $schema: "https://glama.ai/mcp/schemas/connector.json",
             maintainers: [{ email: "support@marsedge.vip" }],
+          },
+          null,
+          2
+        )
+      );
+      return;
+    }
+
+    if (
+      path === "/.well-known/mcp/server-card.json" ||
+      path === "/mcp/server-card" ||
+      path === "/mcp/server-card.json"
+    ) {
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      });
+      if (method === "HEAD") {
+        res.end();
+        return;
+      }
+      res.end(
+        JSON.stringify(
+          {
+            serverInfo: {
+              name: SERVER_INFO_DOC.name,
+              title: SERVER_INFO_DOC.title,
+              version: VERSION,
+              websiteUrl: SERVER_INFO_DOC.website,
+              documentationUrl: SERVER_INFO_DOC.documentation,
+            },
+            transports: [
+              {
+                type: "streamable-http",
+                url: SERVER_INFO_DOC.endpoint,
+                authentication: "none",
+              },
+              {
+                type: "stdio",
+                command: "npx",
+                args: ["-y", SERVER_INFO_DOC.local_stdio_package],
+              },
+            ],
+            tools: SERVER_INFO_DOC.tools,
+            resources: [
+              {
+                uri: "marsedge://skill/perp-arbitrage",
+                mimeType: "text/markdown",
+                name: "Universal Quant Arbitrage Skill",
+              },
+              {
+                uri: "marsedge://market/venues-fees",
+                mimeType: "application/json",
+                name: "15-Venue Default Taker Fee & Execution Schedule",
+              },
+            ],
+            prompts: [
+              {
+                name: "scan-actionable-perp-spreads",
+                description:
+                  "5-gate cross-venue perpetual spread arbitrage scan excluding funding traps.",
+              },
+              {
+                name: "scan-delta-neutral-funding-carry",
+                description:
+                  "High-APR delta-neutral funding carry scan with breakeven hold-hour verification.",
+              },
+              {
+                name: "audit-tokenized-us-stock-perps",
+                description:
+                  "Cross-venue tokenized US stock & ETF perpetual arbitrage audit (NVDA, TSLA, AAPL, MSFT, MSTR, COIN, QQQ, SPY).",
+              },
+            ],
           },
           null,
           2
