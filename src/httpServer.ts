@@ -5,6 +5,7 @@ import { createServer, IncomingMessage, ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { VERSION, createMarsEdgeMcpServer } from "./index.js";
+import { handleOpenApiRestRequest } from "./openapi.js";
 
 const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT || "3015");
@@ -33,6 +34,14 @@ const SERVER_INFO_DOC = {
   live_briefing_zh: "https://marsedge.vip/spread/live.md",
   llms_txt: "https://marsedge.vip/llms.txt",
   llms_full_txt: "https://marsedge.vip/llms-full.txt",
+  openapi_spec: "https://marsedge.vip/openapi.json",
+  rest_endpoints: {
+    spreads: "https://marsedge.vip/api/agent/v1/spreads",
+    funding_carry: "https://marsedge.vip/api/agent/v1/funding-carry",
+    pair_history: "https://marsedge.vip/api/agent/v1/pair-history",
+    simulate_pnl: "https://marsedge.vip/api/agent/v1/simulate-pnl",
+    venues: "https://marsedge.vip/api/agent/v1/venues",
+  },
   ai_plugin_manifest: "https://marsedge.vip/.well-known/ai-plugin.json",
   mcp_server_card: "https://marsedge.vip/.well-known/mcp/server-card.json",
   a2a_agent_card: "https://marsedge.vip/.well-known/agent-card.json",
@@ -185,6 +194,22 @@ export function createMarsEdgeHttpServer() {
           version: VERSION,
         })
       );
+      return;
+    }
+
+    const handledRest = await handleOpenApiRestRequest(
+      req,
+      res,
+      url,
+      path,
+      (endpoint, symbols) => {
+        logMcpRpcEvent(req, {
+          method: endpoint,
+          params: { name: endpoint, arguments: { symbols } },
+        });
+      }
+    );
+    if (handledRest) {
       return;
     }
 
