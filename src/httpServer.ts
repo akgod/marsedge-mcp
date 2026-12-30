@@ -83,6 +83,7 @@ const SERVER_INFO_DOC = {
     python_typescript_rest_api_guide: "https://marsedge.vip/en/spread/python-typescript-perpetual-arbitrage-api/",
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
+    orderbook_vs_mark_price_backtest: "https://marsedge.vip/en/spread/perpetual-arbitrage-backtest-orderbook-vs-mark-price/",
     quant_formula_glossary: "https://marsedge.vip/en/spread/glossary/",
     self_hosted_execution_bot: "https://marsedge.vip/en/automation/",
   },
