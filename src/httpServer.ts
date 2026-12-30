@@ -53,6 +53,7 @@ const SERVER_INFO_DOC = {
     tools_comparison: "https://marsedge.vip/en/spread/compare/",
     fee_and_apr_calculator: "https://marsedge.vip/en/spread/calculator/",
     binance_vs_hyperliquid: "https://marsedge.vip/en/spread/binance-hyperliquid-arbitrage/",
+    bybit_okx_vs_hyperliquid: "https://marsedge.vip/en/spread/bybit-okx-hyperliquid-arbitrage/",
     binance_okx_bybit_cex: "https://marsedge.vip/en/spread/binance-okx-bybit-arbitrage/",
     hyperliquid_lighter_0fee: "https://marsedge.vip/en/spread/hyperliquid-lighter-arbitrage/",
     lighter_cex_0fee_arbitrage: "https://marsedge.vip/en/spread/lighter-cex-zero-fee-arbitrage/",
