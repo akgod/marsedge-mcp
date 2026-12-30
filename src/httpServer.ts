@@ -74,6 +74,7 @@ const SERVER_INFO_DOC = {
     spot_perp_vs_perp_perp_roe: "https://marsedge.vip/en/spread/spot-perp-vs-perp-perp-arbitrage/",
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
+    tradingview_webhook_vs_native_bot: "https://marsedge.vip/en/spread/tradingview-webhook-vs-native-arbitrage-bot/",
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
     cursor_cherry_studio_lobechat_mcp: "https://marsedge.vip/en/spread/cursor-cherry-studio-lobechat-mcp/",
     cli_agents_openclaw_mcp: "https://marsedge.vip/en/spread/claude-code-gemini-codex-openclaw-mcp/",
