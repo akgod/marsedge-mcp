@@ -69,6 +69,7 @@ const SERVER_INFO_DOC = {
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
     openapi_coze_bailian_gpt_hub: "https://marsedge.vip/en/spread/openapi/",
+    n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
     quant_formula_glossary: "https://marsedge.vip/en/spread/glossary/",
     self_hosted_execution_bot: "https://marsedge.vip/en/automation/",
