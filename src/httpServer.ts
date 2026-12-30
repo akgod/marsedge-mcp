@@ -84,6 +84,7 @@ const SERVER_INFO_DOC = {
     coze_dify_bailian_gpt_actions_tutorial: "https://marsedge.vip/en/spread/coze-dify-bailian-gpt-actions-arbitrage/",
     langchain_crewai_pydanticai_mastra_agents: "https://marsedge.vip/en/spread/langchain-crewai-pydanticai-arbitrage-agent/",
     python_typescript_rest_api_guide: "https://marsedge.vip/en/spread/python-typescript-perpetual-arbitrage-api/",
+    google_colab_jupyter_notebook: "https://marsedge.vip/en/spread/google-colab-jupyter-perpetual-arbitrage/",
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
     orderbook_vs_mark_price_backtest: "https://marsedge.vip/en/spread/perpetual-arbitrage-backtest-orderbook-vs-mark-price/",
