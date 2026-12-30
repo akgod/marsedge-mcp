@@ -55,6 +55,7 @@ const SERVER_INFO_DOC = {
     binance_vs_hyperliquid: "https://marsedge.vip/en/spread/binance-hyperliquid-arbitrage/",
     binance_okx_bybit_cex: "https://marsedge.vip/en/spread/binance-okx-bybit-arbitrage/",
     hyperliquid_lighter_0fee: "https://marsedge.vip/en/spread/hyperliquid-lighter-arbitrage/",
+    lighter_cex_0fee_arbitrage: "https://marsedge.vip/en/spread/lighter-cex-zero-fee-arbitrage/",
     hyperliquid_hip3_multi_builder: "https://marsedge.vip/en/spread/hyperliquid-hip3-arbitrage/",
     onchain_perp_dex_arbitrage: "https://marsedge.vip/en/spread/perp-dex-arbitrage/",
     tokenized_us_stock_perpetuals: "https://marsedge.vip/en/spread/us-stock-perpetuals/",
