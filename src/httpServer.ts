@@ -72,6 +72,7 @@ const SERVER_INFO_DOC = {
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
     cursor_cherry_studio_lobechat_mcp: "https://marsedge.vip/en/spread/cursor-cherry-studio-lobechat-mcp/",
     openapi_coze_bailian_gpt_hub: "https://marsedge.vip/en/spread/openapi/",
+    python_typescript_rest_api_guide: "https://marsedge.vip/en/spread/python-typescript-perpetual-arbitrage-api/",
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
     quant_formula_glossary: "https://marsedge.vip/en/spread/glossary/",
