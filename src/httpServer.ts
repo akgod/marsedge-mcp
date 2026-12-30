@@ -84,6 +84,7 @@ const SERVER_INFO_DOC = {
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
     orderbook_vs_mark_price_backtest: "https://marsedge.vip/en/spread/perpetual-arbitrage-backtest-orderbook-vs-mark-price/",
+    vip_fee_tiers_bnb_hype_staking: "https://marsedge.vip/en/spread/vip-fee-tiers-bnb-hype-staking-arbitrage/",
     quant_formula_glossary: "https://marsedge.vip/en/spread/glossary/",
     self_hosted_execution_bot: "https://marsedge.vip/en/automation/",
   },
@@ -271,7 +272,9 @@ export function createMarsEdgeHttpServer() {
     if (
       path === "/.well-known/mcp/server-card.json" ||
       path === "/mcp/server-card" ||
-      path === "/mcp/server-card.json"
+      path === "/mcp/server-card.json" ||
+      path === "/discovery/resources" ||
+      path === "/mcp/discovery/resources"
     ) {
       res.writeHead(200, {
         "Content-Type": "application/json; charset=utf-8",
