@@ -50,9 +50,15 @@ const SERVER_INFO_DOC = {
   strategy_hubs: {
     funding_rate_arbitrage: "https://marsedge.vip/en/spread/funding-rate-arbitrage/",
     tools_comparison: "https://marsedge.vip/en/spread/compare/",
+    fee_and_apr_calculator: "https://marsedge.vip/en/spread/calculator/",
+    binance_vs_hyperliquid: "https://marsedge.vip/en/spread/binance-hyperliquid-arbitrage/",
+    binance_okx_bybit_cex: "https://marsedge.vip/en/spread/binance-okx-bybit-arbitrage/",
     hyperliquid_lighter_0fee: "https://marsedge.vip/en/spread/hyperliquid-lighter-arbitrage/",
+    hyperliquid_hip3_multi_builder: "https://marsedge.vip/en/spread/hyperliquid-hip3-arbitrage/",
     onchain_perp_dex_arbitrage: "https://marsedge.vip/en/spread/perp-dex-arbitrage/",
     tokenized_us_stock_perpetuals: "https://marsedge.vip/en/spread/us-stock-perpetuals/",
+    tokenized_gold_rwa_perpetuals: "https://marsedge.vip/en/spread/gold-rwa-perpetuals/",
+    funding_trap_defense_radar: "https://marsedge.vip/en/spread/funding-trap-defense/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
     quant_formula_glossary: "https://marsedge.vip/en/spread/glossary/",
     self_hosted_execution_bot: "https://marsedge.vip/en/automation/",
@@ -210,6 +216,31 @@ export function createMarsEdgeHttpServer() {
       }
     );
     if (handledRest) {
+      return;
+    }
+
+    if (
+      path === "/.well-known/glama.json" ||
+      path === "/mcp/.well-known/glama.json"
+    ) {
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      });
+      if (method === "HEAD") {
+        res.end();
+        return;
+      }
+      res.end(
+        JSON.stringify(
+          {
+            $schema: "https://glama.ai/mcp/schemas/connector.json",
+            maintainers: [{ email: "support@marsedge.vip" }],
+          },
+          null,
+          2
+        )
+      );
       return;
     }
 

@@ -8,7 +8,7 @@ export const OPENAPI_SPEC = {
     title: "MarsEdge Perpetual Spread & Funding Arbitrage OpenAPI",
     version: VERSION,
     description:
-      "Zero-key public REST OpenAPI for ChatGPT Custom GPT Actions, Coze (扣子/豆包), Alibaba Bailian (阿里云百炼/通义千问), Dify, FastGPT, LobeChat, Claude, Gemini, Grok, and DeepSeek agents. Queries live 1-second perpetual futures top-of-book spreads, 1h-30d directional historical mean baselines, 13-venue 8h-normalized delta-neutral funding rate carry APR, imminent <=45m FUNDING_TRAP warnings, 24/7 tokenized US stock perpetuals (NVDA, TSLA, AAPL, MSFT, COIN, MSTR, QQQ, SPY), and 4-leg after-fee net PnL simulations across 15 CEX & Perp DEX venues.",
+      "Zero-key public REST OpenAPI for ChatGPT Custom GPT Actions, Coze (扣子/豆包), Alibaba Bailian (阿里云百炼/通义千问), Dify, FastGPT, LobeChat, Claude, Gemini, Grok, and DeepSeek agents. Queries live 1-second perpetual futures top-of-book spreads, 1h-30d directional historical mean baselines, 13-venue 8h-normalized delta-neutral funding rate carry APR (8,900+ contracts), imminent <=45m FUNDING_TRAP warnings, 24/7 tokenized US stock perpetuals (NVDA, TSLA, AAPL, MSFT, COIN, MSTR, QQQ, SPY incl. Hyperliquid HIP-3 & 0-fee Lighter RH), tokenized gold & macro RWA perpetuals (PAXG, XAUT, TLT, USO), and 4-leg after-fee net PnL simulations across 15 CEX & Perp DEX venues.",
     contact: {
       name: "MarsEdge Quant Engineering",
       url: "https://marsedge.vip/en/spread/mcp/",
@@ -18,6 +18,11 @@ export const OPENAPI_SPEC = {
       name: "MIT",
       url: "https://github.com/akgod/marsedge-mcp/blob/main/LICENSE",
     },
+  },
+  externalDocs: {
+    description:
+      "MarsEdge Multi-LLM MCP, OpenAPI 3.0.3, 4-Leg Arbitrage Calculator & Strategy Hubs",
+    url: "https://marsedge.vip/en/spread/mcp/",
   },
   servers: [
     {
