@@ -59,6 +59,7 @@ const SERVER_INFO_DOC = {
     hyperliquid_hip3_multi_builder: "https://marsedge.vip/en/spread/hyperliquid-hip3-arbitrage/",
     onchain_perp_dex_arbitrage: "https://marsedge.vip/en/spread/perp-dex-arbitrage/",
     tokenized_us_stock_perpetuals: "https://marsedge.vip/en/spread/us-stock-perpetuals/",
+    us_stock_weekend_earnings_arbitrage: "https://marsedge.vip/en/spread/us-stock-weekend-earnings-arbitrage/",
     tokenized_gold_rwa_perpetuals: "https://marsedge.vip/en/spread/gold-rwa-perpetuals/",
     funding_trap_defense_radar: "https://marsedge.vip/en/spread/funding-trap-defense/",
     negative_funding_short_squeeze: "https://marsedge.vip/en/spread/negative-funding-rate-arbitrage/",
