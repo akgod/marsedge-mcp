@@ -8,7 +8,7 @@ export const OPENAPI_SPEC = {
     title: "MarsEdge Perpetual Spread & Funding Arbitrage OpenAPI",
     version: VERSION,
     description:
-      "Zero-key public REST OpenAPI for ChatGPT Custom GPT Actions, Coze (扣子/豆包), Alibaba Bailian (阿里云百炼/通义千问), Dify, FastGPT, LobeChat, Claude, Gemini, Grok, and DeepSeek agents. Queries live 1-second perpetual futures top-of-book spreads, 1h-30d directional historical mean baselines, 13-venue 8h-normalized delta-neutral funding rate carry APR (8,900+ contracts), imminent <=45m FUNDING_TRAP warnings, 24/7 tokenized US stock perpetuals (NVDA, TSLA, AAPL, MSFT, COIN, MSTR, QQQ, SPY incl. Hyperliquid HIP-3 & 0-fee Lighter RH), tokenized gold & macro RWA perpetuals (PAXG, XAUT, TLT, USO), and 4-leg after-fee net PnL simulations across 15 CEX & Perp DEX venues.",
+      "Zero-key public REST OpenAPI for ChatGPT Custom GPT Actions, Coze (扣子/豆包), Alibaba Bailian (阿里云百炼/通义千问), Dify, FastGPT, LobeChat, Claude, Gemini, Grok, and DeepSeek agents. 100% free ($0, no API key, no daily/monthly quota cap; fair-use per-IP rate limit: 25 req/s, burst 50, HTTP 429 Retry-After: 10s). Queries live 1-second perpetual futures top-of-book spreads, 1h-30d directional historical mean baselines, 13-venue 8h-normalized delta-neutral funding rate carry APR (8,900+ contracts), imminent <=45m FUNDING_TRAP warnings, 24/7 tokenized US stock perpetuals (NVDA, TSLA, AAPL, MSFT, COIN, MSTR, QQQ, SPY incl. Hyperliquid HIP-3 & 0-fee Lighter RH), tokenized gold & macro RWA perpetuals (PAXG, XAUT, TLT, USO), and 4-leg after-fee net PnL simulations across 15 CEX & Perp DEX venues. Full rate-limit & self-hosted Bot pricing docs: https://marsedge.vip/en/spread/openapi/#rate-limits-pricing",
     contact: {
       name: "MarsEdge Quant Engineering",
       url: "https://marsedge.vip/en/spread/mcp/",
@@ -471,6 +471,19 @@ export async function handleOpenApiRestRequest(
         skill_onboarding: "https://marsedge.vip/skill.md",
         live_markdown_en: "https://marsedge.vip/en/spread/live.md",
         live_markdown_zh: "https://marsedge.vip/spread/live.md",
+        pricing_and_quotas_doc:
+          "https://marsedge.vip/en/spread/openapi/#rate-limits-pricing",
+        rate_limits_and_quotas: {
+          public_api_and_mcp_cost: "free ($0, no API key or account required)",
+          monthly_quota: "unlimited within fair-use per-IP rate limits",
+          per_ip_rate_limit: "25 req/s (burst 50), HTTP 429 Retry-After: 10s",
+        },
+        self_hosted_bot_pricing: {
+          monthly_subscription: "$0 / month",
+          verified_executed_leg_fee:
+            "0.002% (0.2 bps) per verified executed Bot leg (0.008% / 0.8 bps across 4 round-trip legs; 1 MarsEdge Token = 1 USDT)",
+          documentation: "https://marsedge.vip/en/automation/#operate",
+        },
         endpoints: {
           spreads: "https://marsedge.vip/api/agent/v1/spreads",
           funding_carry: "https://marsedge.vip/api/agent/v1/funding-carry",

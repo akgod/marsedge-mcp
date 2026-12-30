@@ -20,7 +20,7 @@ Built on `@modelcontextprotocol/sdk` and `zod`, running locally on Node.js `>= 2
 
 Explore the real-time web interface, methodology references, and self-hosted execution documentation on **MarsEdge**:
 
-- **[Crypto Perpetual Spread Arbitrage Dashboard](https://marsedge.vip/en/spread/)** — Live 1-second order-book spread scanner, bilateral funding rates & 1h–30d historical mean deviations ([BTC](https://marsedge.vip/en/spread/btc/) · [ETH](https://marsedge.vip/en/spread/eth/) · [SOL](https://marsedge.vip/en/spread/sol/) · [NVDA](https://marsedge.vip/en/spread/nvda/) · [TSLA](https://marsedge.vip/en/spread/tsla/) · [AAPL](https://marsedge.vip/en/spread/aapl/) · [QQQ](https://marsedge.vip/en/spread/qqq/))
+- **[Crypto Perpetual Spread Arbitrage Dashboard](https://marsedge.vip/en/spread/)** — Live 1-second order-book spread scanner, bilateral funding rates & 1h–30d historical mean deviations ([BTC](https://marsedge.vip/en/spread/?asset=BTC#board) · [ETH](https://marsedge.vip/en/spread/?asset=ETH#board) · [SOL](https://marsedge.vip/en/spread/?asset=SOL#board) · [NVDA](https://marsedge.vip/en/spread/?asset=NVDA#board) · [TSLA](https://marsedge.vip/en/spread/?asset=TSLA#board) · [AAPL](https://marsedge.vip/en/spread/?asset=AAPL#board) · [QQQ](https://marsedge.vip/en/spread/?asset=QQQ#board))
 - **[Crypto Funding Rate & Perpetual Spread Arbitrage MCP / OpenAPI Comparison](./docs/crypto-funding-rate-arbitrage-mcp-comparison-vs-profunding-kukapay.md)** — Head-to-head comparison across `kukapay/funding-rates-mcp`, `ProFunding MCP`, `x402` pay-per-call MCPs (`PerpSpread`/`Usenami`), and MarsEdge Zero-Key MCP + OpenAPI 3.0.3 (`EN` + `简体中文`)
 - **[Binance vs. Hyperliquid Arbitrage, 24/7 Tokenized Gold (`PAXG`/`XAUT`/`TLT`), Hyperliquid HIP-3 & `FUNDING_TRAP` Defense Guide](./docs/binance-vs-hyperliquid-funding-arbitrage-gold-paxg-xaut-and-hip3-guide.md)** — `8h vs 1h` carry normalization (vs. Loris/HyperLens/Otomato/CoinAnk), weekend gold/Treasury RWA perps, HIP-3 multi-builder pools, and `<=45m` settlement-trap defense (`EN` + `简体中文`)
 - **[Negative Funding & Short-Squeeze Arbitrage, Maker-Taker Legging Defense, Pre-Market (`Hyperps`) & Zero-Key OpenAPI 3.0.3 (`Coze` / `Bailian` / `ChatGPT Actions`) Guide](./docs/negative-funding-squeeze-maker-taker-premarket-and-coze-bailian-openapi.md)** — Zero-spot-borrow negative funding carry, Post-Only + IOC 5-layer orphan-leg defense, TGE pre-market convergence, and geo-block-free OpenAPI 3.0.3 import (`EN` + `简体中文`)
@@ -31,8 +31,6 @@ Explore the real-time web interface, methodology references, and self-hosted exe
 - **[Tokenized US Stock Perpetuals (`NVDA`, `TSLA`, `AAPL`, `QQQ`) & Non-Custodial Self-Hosted Bot Guide](./docs/tokenized-us-stock-perpetuals-and-self-hosted-bot.md)** — 24/7 Hyperliquid HIP-3 vs. Lighter USDC/USDG vs. CEX equity perp arbitrage mechanics & zero-trust Docker VPS execution (`EN` + `简体中文`) · **[Live US Stock Perps Hub](https://marsedge.vip/en/spread/us-stock-perpetuals/)**
 - **[Self-Hosted Non-Custodial Perpetual Arbitrage Bot on Ubuntu VPS (Docker vs. Hummingbot, Freqtrade & Cloud Bots)](./docs/self-hosted-perpetual-arbitrage-bot-docker-vps-vs-hummingbot-freqtrade.md)** — Low-latency VPS placement, withdrawal-disabled API/sub-wallet isolation, Passkey auth, and zero-trust MCP commits (`EN` + `简体中文`) · **[Official Bot Installer](https://marsedge.vip/en/automation/)**
 - **[Hyperliquid vs. Lighter 0-Fee Arbitrage Hub](https://marsedge.vip/en/spread/hyperliquid-lighter-arbitrage/)** · **[On-Chain Perp DEX Triangle (Hyperliquid · Lighter · Aster)](https://marsedge.vip/en/spread/perp-dex-arbitrage/)** · **[USDT vs. USDC Perpetual Basis Scanner](https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/)** · **[Claude & Cursor MCP Hub](https://marsedge.vip/en/spread/mcp/)** · **[10 Core Arbitrage Formulas & Glossary](https://marsedge.vip/en/spread/glossary/)**
-- **[Zero-Key OpenAPI 3.0.3 Gateway (ChatGPT Actions, Coze, Dify)](https://marsedge.vip/en/spread/openapi/)** — Keyless REST spec (`https://marsedge.vip/openapi.json`) & **[7-LLM Zero-Code Setup (DeepSeek, Qwen, Claude, GPT)](https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/)**
-- **[Maker-Taker Execution & Legging-Risk Circuit Breakers](https://marsedge.vip/en/spread/maker-taker-execution/)** · **[Liquidation & ADL Risk Math](https://marsedge.vip/en/spread/liquidation-adl-risk-management/)** · **[Negative Funding Short-Squeeze Carry](https://marsedge.vip/en/spread/negative-funding-rate-arbitrage/)** · **[Self-Hosted Docker Bots Compared](https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/)**
 - **[Perpetual Arbitrage Strategy Matrix](https://marsedge.vip/en/spread/markets/#comparison)** — Compare Cross-Exchange Crypto Spreads, Same-Exchange USDT/USDC Perpetual Basis, and Tokenized US Stock/ETF Perpetual Arbitrage
 - **[1-Second Spread & Sample Coverage Methodology](https://marsedge.vip/en/spread/methodology/#net-pnl)** — Gross entry spread formulas, directional window means, and leg-skew filters
 - **[Self-Hosted Perp Arbitrage Bot & MCP Setup](https://marsedge.vip/en/automation/#mcp)** — Non-custodial Docker deployment on Ubuntu VPS + multi-agent MCP configs
@@ -157,6 +155,17 @@ Inspect MarsEdge (**Rated A**) on Glama before installing:
 - **Open-Source Stdio Package:** [glama.ai/mcp/servers/akgod/marsedge-mcp](https://glama.ai/mcp/servers/akgod/marsedge-mcp)
 - **Hosted Streamable HTTP Connector:** [glama.ai/mcp/connectors/vip.marsedge/marsedge](https://glama.ai/mcp/connectors/vip.marsedge/marsedge)
 - Test live market & funding discovery online in the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
+
+---
+
+## Rate Limits, Quotas & Pricing
+
+- **Public Web Scanner, Streamable HTTP MCP (`/mcp`), OpenAPI `3.0.3` REST (`/api/agent/v1/*`), and Live Markdown (`/en/spread/live.md`, `/skill.md`, `/llms-full.txt`)**:
+  - **Cost & Quota**: **100% Free (`$0`)**, zero API key or account registration, **no daily or monthly request quota cap**.
+  - **Fair-Use Rate Limits**: **`25 req/s` (`burst 50`) per IP** across `/mcp`, `/openapi.json`, `/api/agent/v1/*`, and public web routes (`HTTP 429` returns JSON `{"error":"rate_limited"}` with `Retry-After: 10`). Server-side memory caching (`2s–30s` TTL) absorbs burst traffic smoothly.
+- **Optional Non-Custodial Self-Hosted Execution Bot (`MarsEdge Bot`, Docker on your own Ubuntu VPS)**:
+  - **Subscription**: **`$0 / month`** (no fixed monthly SaaS subscription; dry-run inspection and MCP read-only diagnostics are `$0`).
+  - **Pay-As-You-Execute Metering**: **`0.002%` (`0.2 bps`) per verified executed Bot leg turnover** (`0.008%` / `0.8 bps` across a complete 4-leg open+close round trip — e.g., `$100 USDT` per leg × 4 legs = `0.008 MarsEdge Tokens`, where `1 MarsEdge Token = 1 USDT`). Full details: [OpenAPI Rate Limits & Pricing](https://marsedge.vip/en/spread/openapi/#rate-limits-pricing) and [Self-Hosted Bot Operations](https://marsedge.vip/en/automation/#operate).
 
 ---
 
