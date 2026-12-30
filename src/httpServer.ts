@@ -76,6 +76,7 @@ const SERVER_INFO_DOC = {
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
     cursor_cherry_studio_lobechat_mcp: "https://marsedge.vip/en/spread/cursor-cherry-studio-lobechat-mcp/",
+    cli_agents_openclaw_mcp: "https://marsedge.vip/en/spread/claude-code-gemini-codex-openclaw-mcp/",
     openapi_coze_bailian_gpt_hub: "https://marsedge.vip/en/spread/openapi/",
     coze_dify_bailian_gpt_actions_tutorial: "https://marsedge.vip/en/spread/coze-dify-bailian-gpt-actions-arbitrage/",
     python_typescript_rest_api_guide: "https://marsedge.vip/en/spread/python-typescript-perpetual-arbitrage-api/",
