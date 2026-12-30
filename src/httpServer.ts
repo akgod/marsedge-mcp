@@ -69,6 +69,7 @@ const SERVER_INFO_DOC = {
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
+    cursor_cherry_studio_lobechat_mcp: "https://marsedge.vip/en/spread/cursor-cherry-studio-lobechat-mcp/",
     openapi_coze_bailian_gpt_hub: "https://marsedge.vip/en/spread/openapi/",
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
     usdt_usdc_basis_arbitrage: "https://marsedge.vip/en/spread/usdt-usdc-basis-arbitrage/",
