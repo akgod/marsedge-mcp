@@ -566,9 +566,14 @@ export async function handleOpenApiRestRequest(
     }
 
     if (path === "/api/agent/v1/pair-history") {
-      const symbol = (sp.get("symbol") || "").trim();
-      const long_exchange = (sp.get("long_exchange") || "").trim();
-      const short_exchange = (sp.get("short_exchange") || "").trim();
+      const noQuery = Array.from(sp.keys()).length === 0;
+      const symbol = noQuery ? "BTC" : (sp.get("symbol") || "").trim();
+      const long_exchange = noQuery
+        ? "lighter"
+        : (sp.get("long_exchange") || "").trim();
+      const short_exchange = noQuery
+        ? "hyperliquid"
+        : (sp.get("short_exchange") || "").trim();
       if (!symbol || !long_exchange || !short_exchange) {
         sendJson(
           res,
@@ -597,9 +602,14 @@ export async function handleOpenApiRestRequest(
     }
 
     if (path === "/api/agent/v1/simulate-pnl") {
-      const symbol = (sp.get("symbol") || "").trim();
-      const long_exchange = (sp.get("long_exchange") || "").trim();
-      const short_exchange = (sp.get("short_exchange") || "").trim();
+      const noQuery = Array.from(sp.keys()).length === 0;
+      const symbol = noQuery ? "BTC" : (sp.get("symbol") || "").trim();
+      const long_exchange = noQuery
+        ? "lighter"
+        : (sp.get("long_exchange") || "").trim();
+      const short_exchange = noQuery
+        ? "hyperliquid"
+        : (sp.get("short_exchange") || "").trim();
       if (!symbol || !long_exchange || !short_exchange) {
         sendJson(
           res,
