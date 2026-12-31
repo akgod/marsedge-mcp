@@ -65,6 +65,7 @@ const SERVER_INFO_DOC = {
     tokenized_gold_rwa_perpetuals: "https://marsedge.vip/en/spread/gold-rwa-perpetuals/",
     paxg_xaut_weekend_gold_arbitrage: "https://marsedge.vip/en/spread/paxg-xaut-weekend-gold-arbitrage/",
     funding_trap_defense_radar: "https://marsedge.vip/en/spread/funding-trap-defense/",
+    funding_settlement_snapshot_ex_funding_drop: "https://marsedge.vip/en/spread/funding-settlement-snapshot-ex-funding-drop-arbitrage/",
     negative_funding_short_squeeze: "https://marsedge.vip/en/spread/negative-funding-rate-arbitrage/",
     dynamic_1h_altcoin_funding_switch: "https://marsedge.vip/en/spread/1h-interval-altcoin-funding-arbitrage/",
     premarket_and_new_listing_tge: "https://marsedge.vip/en/spread/pre-market-new-listing-arbitrage/",
