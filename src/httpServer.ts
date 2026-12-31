@@ -65,6 +65,7 @@ const SERVER_INFO_DOC = {
     us_stock_weekend_earnings_arbitrage: "https://marsedge.vip/en/spread/us-stock-weekend-earnings-arbitrage/",
     tokenized_gold_rwa_perpetuals: "https://marsedge.vip/en/spread/gold-rwa-perpetuals/",
     paxg_xaut_weekend_gold_arbitrage: "https://marsedge.vip/en/spread/paxg-xaut-weekend-gold-arbitrage/",
+    wti_crude_tlt_treasury_silver_macro_rwa: "https://marsedge.vip/en/spread/wti-crude-oil-tlt-treasury-silver-macro-rwa-perpetual-arbitrage/",
     funding_trap_defense_radar: "https://marsedge.vip/en/spread/funding-trap-defense/",
     funding_settlement_snapshot_ex_funding_drop: "https://marsedge.vip/en/spread/funding-settlement-snapshot-ex-funding-drop-arbitrage/",
     negative_funding_short_squeeze: "https://marsedge.vip/en/spread/negative-funding-rate-arbitrage/",
