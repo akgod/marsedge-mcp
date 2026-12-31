@@ -80,6 +80,7 @@ const SERVER_INFO_DOC = {
     yield_bearing_margin_bfusd_usde: "https://marsedge.vip/en/spread/yield-bearing-margin-bfusd-usde-arbitrage/",
     spot_perp_vs_perp_perp_roe: "https://marsedge.vip/en/spread/spot-perp-vs-perp-perp-arbitrage/",
     coin_m_inverse_vs_usdt_linear_convexity: "https://marsedge.vip/en/spread/coin-m-inverse-vs-usdt-linear-perpetual-arbitrage/",
+    quarterly_delivery_vs_perpetual_arbitrage: "https://marsedge.vip/en/spread/quarterly-delivery-futures-vs-perpetual-arbitrage/",
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     tradingview_webhook_vs_native_bot: "https://marsedge.vip/en/spread/tradingview-webhook-vs-native-arbitrage-bot/",
