@@ -71,6 +71,7 @@ const SERVER_INFO_DOC = {
     negative_funding_short_squeeze: "https://marsedge.vip/en/spread/negative-funding-rate-arbitrage/",
     bear_market_all_weather_arbitrage: "https://marsedge.vip/en/spread/bear-market-low-funding-perpetual-arbitrage/",
     dynamic_1h_altcoin_funding_switch: "https://marsedge.vip/en/spread/1h-interval-altcoin-funding-arbitrage/",
+    meme_coin_funding_cap_1000x_multiplier: "https://marsedge.vip/en/spread/meme-coin-extreme-funding-cap-1000x-multiplier-arbitrage/",
     premarket_and_new_listing_tge: "https://marsedge.vip/en/spread/pre-market-new-listing-arbitrage/",
     upbit_listing_kimchi_perp_arbitrage: "https://marsedge.vip/en/spread/upbit-listing-kimchi-perp-funding-arbitrage/",
     maker_taker_and_legging_defense: "https://marsedge.vip/en/spread/maker-taker-execution/",
