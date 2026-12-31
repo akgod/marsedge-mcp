@@ -89,6 +89,7 @@ const SERVER_INFO_DOC = {
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     api_key_agent_wallet_passkey_security: "https://marsedge.vip/en/spread/arbitrage-bot-api-key-security-hyperliquid-agent-wallet/",
+    aws_tokyo_vps_latency_colocation: "https://marsedge.vip/en/spread/aws-tokyo-vps-latency-colocation-perpetual-arbitrage/",
     tradingview_webhook_vs_native_bot: "https://marsedge.vip/en/spread/tradingview-webhook-vs-native-arbitrage-bot/",
     polymarket_kalshi_event_arbitrage: "https://marsedge.vip/en/spread/polymarket-kalshi-event-arbitrage/",
     cursor_cherry_studio_lobechat_mcp: "https://marsedge.vip/en/spread/cursor-cherry-studio-lobechat-mcp/",
