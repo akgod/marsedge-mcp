@@ -72,6 +72,7 @@ const SERVER_INFO_DOC = {
     premarket_and_new_listing_tge: "https://marsedge.vip/en/spread/pre-market-new-listing-arbitrage/",
     upbit_listing_kimchi_perp_arbitrage: "https://marsedge.vip/en/spread/upbit-listing-kimchi-perp-funding-arbitrage/",
     maker_taker_and_legging_defense: "https://marsedge.vip/en/spread/maker-taker-execution/",
+    twap_iceberg_large_size_execution: "https://marsedge.vip/en/spread/twap-iceberg-post-only-large-size-perpetual-arbitrage/",
     liquidation_and_adl_risk_defense: "https://marsedge.vip/en/spread/liquidation-adl-risk-management/",
     funding_portfolio_sizing_rebalancing: "https://marsedge.vip/en/spread/funding-arbitrage-portfolio-sizing/",
     cross_chain_usdc_usdt_arbitrum_rebalancing: "https://marsedge.vip/en/spread/cross-chain-usdc-usdt-arbitrum-hyperliquid-lighter-rebalancing/",
