@@ -89,6 +89,7 @@ const SERVER_INFO_DOC = {
     coin_m_inverse_vs_usdt_linear_convexity: "https://marsedge.vip/en/spread/coin-m-inverse-vs-usdt-linear-perpetual-arbitrage/",
     quarterly_delivery_vs_perpetual_arbitrage: "https://marsedge.vip/en/spread/quarterly-delivery-futures-vs-perpetual-arbitrage/",
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
+    ai_agent_7llm_arbitrage_prompt_library: "https://marsedge.vip/en/spread/ai-agent-crypto-arbitrage-prompt-library-claude-chatgpt-deepseek/",
     docker_perpetual_arbitrage_bots: "https://marsedge.vip/en/spread/docker-perpetual-arbitrage-bot/",
     api_key_agent_wallet_passkey_security: "https://marsedge.vip/en/spread/arbitrage-bot-api-key-security-hyperliquid-agent-wallet/",
     aws_tokyo_vps_latency_colocation: "https://marsedge.vip/en/spread/aws-tokyo-vps-latency-colocation-perpetual-arbitrage/",
