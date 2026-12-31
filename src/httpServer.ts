@@ -74,6 +74,7 @@ const SERVER_INFO_DOC = {
     maker_taker_and_legging_defense: "https://marsedge.vip/en/spread/maker-taker-execution/",
     liquidation_and_adl_risk_defense: "https://marsedge.vip/en/spread/liquidation-adl-risk-management/",
     funding_portfolio_sizing_rebalancing: "https://marsedge.vip/en/spread/funding-arbitrage-portfolio-sizing/",
+    cross_chain_usdc_usdt_arbitrum_rebalancing: "https://marsedge.vip/en/spread/cross-chain-usdc-usdt-arbitrum-hyperliquid-lighter-rebalancing/",
     perpetual_arbitrage_tax_pnl_subledger: "https://marsedge.vip/en/spread/perpetual-arbitrage-tax-pnl-accounting/",
     stablecoin_susde_vs_diy_yield: "https://marsedge.vip/en/spread/delta-neutral-stablecoin-yield/",
     hlp_binance_smart_arb_vs_diy: "https://marsedge.vip/en/spread/hyperliquid-hlp-binance-smart-arbitrage-vs-diy/",
