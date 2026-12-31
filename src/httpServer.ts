@@ -75,6 +75,7 @@ const SERVER_INFO_DOC = {
     funding_portfolio_sizing_rebalancing: "https://marsedge.vip/en/spread/funding-arbitrage-portfolio-sizing/",
     perpetual_arbitrage_tax_pnl_subledger: "https://marsedge.vip/en/spread/perpetual-arbitrage-tax-pnl-accounting/",
     stablecoin_susde_vs_diy_yield: "https://marsedge.vip/en/spread/delta-neutral-stablecoin-yield/",
+    hlp_binance_smart_arb_vs_diy: "https://marsedge.vip/en/spread/hyperliquid-hlp-binance-smart-arbitrage-vs-diy/",
     yield_bearing_margin_bfusd_usde: "https://marsedge.vip/en/spread/yield-bearing-margin-bfusd-usde-arbitrage/",
     spot_perp_vs_perp_perp_roe: "https://marsedge.vip/en/spread/spot-perp-vs-perp-perp-arbitrage/",
     deepseek_qwen_doubao_ai_workflow: "https://marsedge.vip/en/spread/deepseek-qwen-doubao-arbitrage/",
