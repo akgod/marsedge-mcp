@@ -78,6 +78,7 @@ const SERVER_INFO_DOC = {
     maker_taker_and_legging_defense: "https://marsedge.vip/en/spread/maker-taker-execution/",
     twap_iceberg_large_size_execution: "https://marsedge.vip/en/spread/twap-iceberg-post-only-large-size-perpetual-arbitrage/",
     liquidation_and_adl_risk_defense: "https://marsedge.vip/en/spread/liquidation-adl-risk-management/",
+    institutional_fund_risk_depeg_emergency_unwind: "https://marsedge.vip/en/spread/delta-neutral-arbitrage-fund-counterparty-depeg-emergency-unwind/",
     funding_portfolio_sizing_rebalancing: "https://marsedge.vip/en/spread/funding-arbitrage-portfolio-sizing/",
     cross_chain_usdc_usdt_arbitrum_rebalancing: "https://marsedge.vip/en/spread/cross-chain-usdc-usdt-arbitrum-hyperliquid-lighter-rebalancing/",
     perpetual_arbitrage_tax_pnl_subledger: "https://marsedge.vip/en/spread/perpetual-arbitrage-tax-pnl-accounting/",
