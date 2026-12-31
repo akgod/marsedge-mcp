@@ -654,27 +654,17 @@ export async function handleOpenApiRestRequest(
     }
 
     if (path === "/api/agent/v1/pair-history") {
-      const noQuery = Array.from(sp.keys()).length === 0;
-      const symbol = noQuery ? "BTC" : (sp.get("symbol") || "").trim();
-      const long_exchange = noQuery
-        ? "lighter"
-        : (sp.get("long_exchange") ?? sp.get("long_venue") ?? "").trim();
-      const short_exchange = noQuery
-        ? "hyperliquid"
-        : (sp.get("short_exchange") ?? sp.get("short_venue") ?? "").trim();
-      if (!symbol || !long_exchange || !short_exchange) {
-        sendJson(
-          res,
-          method,
-          400,
-          {
-            error: "missing_required_parameters",
-            required: ["symbol", "long_exchange", "short_exchange"],
-          },
-          10
-        );
-        return true;
-      }
+      const symbol =
+        (sp.get("symbol") ?? sp.get("symbols")?.split(",")[0] ?? "").trim() ||
+        "BTC";
+      const long_exchange =
+        (sp.get("long_exchange") ?? sp.get("long_venue") ?? "").trim() ||
+        "lighter";
+      const defaultShort =
+        long_exchange.toLowerCase() === "hyperliquid" ? "binance" : "hyperliquid";
+      const short_exchange =
+        (sp.get("short_exchange") ?? sp.get("short_venue") ?? "").trim() ||
+        defaultShort;
       onEvent("rest:pair-history", [symbol.toUpperCase()]);
       const data = await cloud.getPairHistory({
         symbol,
@@ -690,27 +680,17 @@ export async function handleOpenApiRestRequest(
     }
 
     if (path === "/api/agent/v1/simulate-pnl") {
-      const noQuery = Array.from(sp.keys()).length === 0;
-      const symbol = noQuery ? "BTC" : (sp.get("symbol") || "").trim();
-      const long_exchange = noQuery
-        ? "lighter"
-        : (sp.get("long_exchange") ?? sp.get("long_venue") ?? "").trim();
-      const short_exchange = noQuery
-        ? "hyperliquid"
-        : (sp.get("short_exchange") ?? sp.get("short_venue") ?? "").trim();
-      if (!symbol || !long_exchange || !short_exchange) {
-        sendJson(
-          res,
-          method,
-          400,
-          {
-            error: "missing_required_parameters",
-            required: ["symbol", "long_exchange", "short_exchange"],
-          },
-          10
-        );
-        return true;
-      }
+      const symbol =
+        (sp.get("symbol") ?? sp.get("symbols")?.split(",")[0] ?? "").trim() ||
+        "BTC";
+      const long_exchange =
+        (sp.get("long_exchange") ?? sp.get("long_venue") ?? "").trim() ||
+        "lighter";
+      const defaultShort =
+        long_exchange.toLowerCase() === "hyperliquid" ? "binance" : "hyperliquid";
+      const short_exchange =
+        (sp.get("short_exchange") ?? sp.get("short_venue") ?? "").trim() ||
+        defaultShort;
       const holdingHoursAlias = parseNum(sp.get("holding_hours"));
       const resolvedHoldingMins =
         parseNum(sp.get("expected_holding_mins")) ??

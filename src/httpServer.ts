@@ -92,6 +92,7 @@ const SERVER_INFO_DOC = {
     openapi_coze_bailian_gpt_hub: "https://marsedge.vip/en/spread/openapi/",
     coze_dify_bailian_gpt_actions_tutorial: "https://marsedge.vip/en/spread/coze-dify-bailian-gpt-actions-arbitrage/",
     langchain_crewai_pydanticai_mastra_agents: "https://marsedge.vip/en/spread/langchain-crewai-pydanticai-arbitrage-agent/",
+    vercel_ai_sdk_nextjs_cloudflare_workers_mcp: "https://marsedge.vip/en/spread/vercel-ai-sdk-nextjs-cloudflare-workers-mcp-arbitrage/",
     python_typescript_rest_api_guide: "https://marsedge.vip/en/spread/python-typescript-perpetual-arbitrage-api/",
     google_colab_jupyter_notebook: "https://marsedge.vip/en/spread/google-colab-jupyter-perpetual-arbitrage/",
     n8n_telegram_webhook_alerts: "https://marsedge.vip/en/spread/n8n-telegram-arbitrage-alerts/",
