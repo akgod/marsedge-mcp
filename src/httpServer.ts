@@ -73,6 +73,7 @@ const SERVER_INFO_DOC = {
     maker_taker_and_legging_defense: "https://marsedge.vip/en/spread/maker-taker-execution/",
     liquidation_and_adl_risk_defense: "https://marsedge.vip/en/spread/liquidation-adl-risk-management/",
     funding_portfolio_sizing_rebalancing: "https://marsedge.vip/en/spread/funding-arbitrage-portfolio-sizing/",
+    perpetual_arbitrage_tax_pnl_subledger: "https://marsedge.vip/en/spread/perpetual-arbitrage-tax-pnl-accounting/",
     stablecoin_susde_vs_diy_yield: "https://marsedge.vip/en/spread/delta-neutral-stablecoin-yield/",
     yield_bearing_margin_bfusd_usde: "https://marsedge.vip/en/spread/yield-bearing-margin-bfusd-usde-arbitrage/",
     spot_perp_vs_perp_perp_roe: "https://marsedge.vip/en/spread/spot-perp-vs-perp-perp-arbitrage/",
